@@ -1,1 +1,2 @@
-img: 뉴스1 <HTTPError 403: 'Forbidden'>
+rss fail 장제 편자 <HTTPError 429: 'Too Many Requests'>
+img: 아이뉴스24 <HTTPError 404: 'Not Found'>
