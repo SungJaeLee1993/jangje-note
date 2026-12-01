@@ -1,2 +1,2 @@
-rss fail 장제 편자 <HTTPError 429: 'Too Many Requests'>
-img: 아이뉴스24 <HTTPError 404: 'Not Found'>
+decode: {'success': False, 'message': 'Failed to fetch data attributes from Google News.'}
+img: 천안신문 URLError(TimeoutError('timed out'))
