@@ -2238,12 +2238,38 @@ const EXTRA_BATCHES=[
   ["ex-g-45","진찰·기타","박삭법","제벽에서 피가 조금 스며 나오도록 깎아 내는 방법."],
   ["ex-g-46","진찰·기타","여삭","굽줄로 발굽을 다듬는 일."],
   ["ex-g-47","진찰·기타","발굽각도","발굽이 땅에 서 있는 각도."],
-  ["ex-g-48","진찰·기타","비동대","운동해도 움직이지 않는 부위."]]]
+  ["ex-g-48","진찰·기타","비동대","운동해도 움직이지 않는 부위."]]],
+ ["fn_extra4",[
+  ["ex-e-f1","영어 해부학","그림 보고 말해 보기: 몸을 자르는 면 4개","median(정중면, 좌우 반반) · sagittal(시상면, 정중면과 나란함) · transverse(횡단면, 긴 축에 직각) · frontal(전두면, 위·아래로 나눔)","img/e_planes.svg"],
+  ["ex-e-f2","영어 해부학","그림 보고 말해 보기: 다리 앞·뒤, 위·아래 방향 말","dorsal(앞면) · palmar(앞다리 뒷면) · plantar(뒷다리 뒷면) · proximal(몸 쪽, 위) · distal(발굽 쪽, 아래)","img/e_leg_side.svg"],
+  ["ex-e-f3","영어 해부학","그림 보고 말해 보기: 다리 안쪽·바깥쪽","medial(안쪽, 정중면 쪽) · lateral(바깥쪽) · 가운데 점선은 정중면","img/e_leg_front.svg"],
+  ["ex-e-1","영어 해부학","median plane (정중면)","몸을 똑같은 좌우 반쪽으로 나누는 면."],
+  ["ex-e-2","영어 해부학","sagittal plane (시상면)","정중면과 나란한 면."],
+  ["ex-e-3","영어 해부학","transverse plane (횡단면)","몸이나 다리의 긴 축에 직각으로 자르는 면."],
+  ["ex-e-4","영어 해부학","frontal plane (전두면)","정중면과 횡단면 둘 다에 직각인 면."],
+  ["ex-e-5","영어 해부학","dorsal","다리의 앞면."],
+  ["ex-e-6","영어 해부학","palmar","앞다리의 뒷면."],
+  ["ex-e-7","영어 해부학","plantar","뒷다리의 뒷면."],
+  ["ex-e-8","영어 해부학","medial","정중면 쪽, 다리의 안쪽."],
+  ["ex-e-9","영어 해부학","lateral","정중면에서 먼 쪽, 다리의 바깥쪽."],
+  ["ex-e-10","영어 해부학","axial","다리의 긴 축 쪽을 향함."],
+  ["ex-e-11","영어 해부학","abaxial","다리의 긴 축에서 멀어지는 쪽."],
+  ["ex-e-12","영어 해부학","proximal","몸에 가까운 쪽 (위)."],
+  ["ex-e-13","영어 해부학","distal","몸에서 먼 쪽 (발굽 방향, 아래)."],
+  ["ex-e-14","영어 해부학","process","뼈에서 튀어나온 부분을 통틀어 부르는 말."],
+  ["ex-e-15","영어 해부학","tuberosity","관절면이 아닌 큰 돌기."],
+  ["ex-e-16","영어 해부학","tubercle","작은 돌기."],
+  ["ex-e-17","영어 해부학","crest","뼈 위의 두둑(능선)."],
+  ["ex-e-18","영어 해부학","line","작은 능선."],
+  ["ex-e-19","영어 해부학","condyle","관절을 이루는 원통형 돌기."],
+  ["ex-e-20","영어 해부학","epicondyle","관절면이 아니면서 condyle에 붙은 돌기."],
+  ["ex-e-21","영어 해부학","facet","작고 평평한 관절면."],
+  ["ex-e-22","영어 해부학","foramen","혈관이나 신경이 지나가는 구멍."]]]
 ];
 async function addExtraCards(){   // 직접 추가한 카드 — 묶음마다 한 번만 넣고, 지워도 다시 안 생겨요
   let n=0; const t=ymd(), now=Date.now();
   for(const [flag,list] of EXTRA_BATCHES){ if(ls.get(flag,false)) continue;
-    for(let i=0;i<list.length;i++){ const [id,cat,front,back]=list[i]; if(S.cards.some(c=>c.id===id)) continue; await put("cards",{id,cat,front,back,box:0,due:t,createdAt:now+i}); n++; }
+    for(let i=0;i<list.length;i++){ const [id,cat,front,back,img]=list[i]; if(S.cards.some(c=>c.id===id)) continue; const o={id,cat,front,back,box:0,due:t,createdAt:now+i}; if(img) o.photos=[{src:img,type:"image"}]; await put("cards",o); n++; }
     ls.set(flag,true); }
   return n;
 }
@@ -2525,7 +2551,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.01-1";
+const APP_VERSION="2026.12.02-2";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";

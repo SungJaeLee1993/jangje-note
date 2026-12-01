@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" font-family="-apple-system,'Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#185FA5"/></marker></defs>
+<rect width="360" height="300" rx="14" fill="#fff"/>
+<g fill="#E9E7E0" stroke="#5F5E5A" stroke-width="1.5">
+<rect x="150" y="40" width="50" height="104" rx="8"/><ellipse cx="180" cy="152" rx="36" ry="20"/>
+<polygon points="158,166 202,166 214,228 176,232"/><polygon points="170,226 216,224 242,268 168,268"/></g>
+<g stroke="#185FA5" stroke-width="2" fill="none" marker-end="url(#a)">
+<line x1="110" y1="90" x2="146" y2="90"/><line x1="250" y1="90" x2="204" y2="90"/>
+<line x1="95" y1="62" x2="95" y2="22"/><line x1="95" y1="232" x2="95" y2="278"/></g>
+<g font-size="14" font-weight="600" fill="#185FA5">
+<text x="16" y="86">dorsal</text><text x="254" y="86">palmar</text>
+<text x="104" y="22" fill="#185FA5">proximal</text><text x="104" y="282">distal</text></g>
+<g font-size="11" fill="#5F5E5A"><text x="16" y="102">앞면</text><text x="254" y="102">뒷면(앞다리)</text><text x="254" y="116">뒷다리는 plantar</text>
+<text x="104" y="38">몸 쪽(위)</text><text x="104" y="268">발굽 쪽(아래)</text></g>
+</svg>
