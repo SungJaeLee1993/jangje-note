@@ -1,0 +1,2 @@
+rss fail 렛츠런파크 <HTTPError 429: 'Too Many Requests'>
+img: 프레시안 URLError(TimeoutError('timed out'))
