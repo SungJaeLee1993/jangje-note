@@ -1,0 +1,2 @@
+rss fail 승마 <HTTPError 429: 'Too Many Requests'>
+img: 메트로신문 URLError(TimeoutError('timed out'))
