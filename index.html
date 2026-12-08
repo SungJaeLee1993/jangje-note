@@ -2264,12 +2264,24 @@ const EXTRA_BATCHES=[
   ["ex-e-19","영어 해부학","condyle","관절을 이루는 원통형 돌기."],
   ["ex-e-20","영어 해부학","epicondyle","관절면이 아니면서 condyle에 붙은 돌기."],
   ["ex-e-21","영어 해부학","facet","작고 평평한 관절면."],
-  ["ex-e-22","영어 해부학","foramen","혈관이나 신경이 지나가는 구멍."]]]
+  ["ex-e-22","영어 해부학","foramen","혈관이나 신경이 지나가는 구멍."]]],
+ ["fn_extra5",[
+  ["ex-d-1","질병","백선병 (White Line Disease)","제벽과 제저 사이 백선 부위에 곰팡이·세균이 들어가 안쪽 각질이 분해·괴사. 제벽이 떨어지거나 갈라지고 심하면 파행·통증. 관리: 썩은 부분 제거, 환부 소독, 건조 유지, 장제 교정.","img/d_whiteline.jpg"],
+  ["ex-d-2","질병","제벽 분리 (Hoof Wall Separation)","제벽과 안쪽 구조(특히 백선) 사이가 벌어지거나 갈라진 것. 심하면 감염·통증·파행. 관리: 벌어진 부분 정리, 청결·건조, 원인(백선병 등) 치료."],
+  ["ex-d-3","질병","외층 제벽 균열·열제 (Superficial Hoof Wall Cracks)","제벽 바깥 각질층에만 생긴 얕은 금·갈라짐. 보통 통증·감염 없이 세로 또는 비스듬한 모양. 관리: 건조·갈라짐 방지(보습), 방치하면 깊어지니 관찰.","img/d_crack.jpg"],
+  ["ex-d-4","질병","제벽 결손 (Defect of Hoof Wall)","제벽이 물리적으로 손상되거나 일부가 빠져 없는 상태. 원인: 외상, 감염, 선천 기형, 다른 발굽 병의 결과. 관리: 원인 확인, 결손 부위 보호·보강 장제."],
+  ["ex-d-5","질병","의동 (Seedy Toe)","발굽 앞중앙(toe)에서 제벽과 백선 사이가 벌어지고 속이 부풀거나 썩는 병. 겉은 정상처럼 보여도 그 틈에 부스러진 각질·먼지·균·곰팡이가 차서 안쪽부터 약해져 구조가 손상됨. 관리: 빈 공간을 파내고 소독, 건조 유지, 장제로 하중 분산."],
+  ["ex-d-6","질병","제관농양 (Quittor)","제관대(periople·coronary band) 아래 연조직에 생기는 만성 화농성 감염(고름). 관리: 고름 배출·소독·항생제 등은 수의사 진료 필요."],
+  ["ex-d-7","질병","주상골염 (Navicular Disease)","주상골과 그 주변(점액낭·인대·관절·굽 속 구조물)에 생기는 만성·진행성 통증 질환. 특히 앞다리 발굽 뒤쪽 깊은 곳이 아프고, 심하면 절뚝거리거나 운동을 피함. 관리: 수의사 진단, 굽 뒤쪽(뒤꿈치) 지지 장제.","img/d_navicular.jpg"],
+  ["ex-d-8","질병","제골염 (Pedal Osteitis)","제골(말절골)에 염증이 생겨 뼈 치밀도가 떨어진 것. 제저가 얇은 말이 딱딱한 땅을 밟을 때, 만성 제엽염의 이차 발생, 답창, 제저농양 등과 연관. 관리: 제저 보호(패드·두꺼운 편자), 딱딱한 지면 피하기."],
+  ["ex-d-9","질병","계골류 (Sidebone)","제골 양 날개뼈 연골(3지골 외측연골)이 뼈로 변한(골화) 것. 원인: 지세 불량, 장제 잘못, 연골 손상(밧줄 등 외상). 관리: 지세·장제 교정, 외상 예방.","img/d_sidebone.jpg"],
+  ["ex-d-10","질병","편자 못 손상 (Nail Prick / Bind)","편자 못이 너무 깊거나 잘못된 위치에 박혀 안쪽 민감한 진피층(제벽진피·제저진피)을 직접 다친 상태. 관리: 못 즉시 제거, 소독, 파행 확인. 예방: 못 방향·깊이 주의."],
+  ["ex-d-11","질병","발굽암 (Canker)","발굽 밑, 특히 개구부(frog)에 생기는 만성적이고 악취 나는 염증성 병. 관리: 환부 정리·소독, 청결·건조, 수의사 치료.",["img/d_canker1.jpg","img/d_canker2.jpg"]]]]
 ];
 async function addExtraCards(){   // 직접 추가한 카드 — 묶음마다 한 번만 넣고, 지워도 다시 안 생겨요
   let n=0; const t=ymd(), now=Date.now();
   for(const [flag,list] of EXTRA_BATCHES){ if(ls.get(flag,false)) continue;
-    for(let i=0;i<list.length;i++){ const [id,cat,front,back,img]=list[i]; if(S.cards.some(c=>c.id===id)) continue; const o={id,cat,front,back,box:0,due:t,createdAt:now+i}; if(img) o.photos=[{src:img,type:"image"}]; await put("cards",o); n++; }
+    for(let i=0;i<list.length;i++){ const [id,cat,front,back,img]=list[i]; if(S.cards.some(c=>c.id===id)) continue; const o={id,cat,front,back,box:0,due:t,createdAt:now+i}; if(img) o.photos=[].concat(img).map(src=>({src,type:"image"})); await put("cards",o); n++; }
     ls.set(flag,true); }
   return n;
 }
@@ -2551,7 +2563,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.02-2";
+const APP_VERSION="2026.12.08-1";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
