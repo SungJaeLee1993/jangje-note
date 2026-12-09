@@ -1,2 +1,2 @@
-img: 메트로신문 URLError(TimeoutError('timed out'))
-img: 환경과조경 <HTTPError 403: 'Forbidden'>
+rss fail 경마 <HTTPError 429: 'Too Many Requests'>
+decode: {'success': False, 'message': 'Failed to fetch data attributes from Google News.'}
