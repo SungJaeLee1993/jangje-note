@@ -1,2 +1,3 @@
-rss fail 경마 <HTTPError 429: 'Too Many Requests'>
-decode: {'success': False, 'message': 'Failed to fetch data attributes from Google News.'}
+img: Laodong.vn LookupError('unknown encoding: utf-8,gbk')
+img: 시사일보 URLError(TimeoutError('timed out'))
+img: 채널A URLError(TimeoutError('timed out'))
