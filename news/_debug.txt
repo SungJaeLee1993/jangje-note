@@ -1,3 +1,2 @@
 img: Laodong.vn LookupError('unknown encoding: utf-8,gbk')
-img: 시사일보 URLError(TimeoutError('timed out'))
-img: 채널A URLError(TimeoutError('timed out'))
+img: 베타뉴스 OSError('image file is truncated (2 bytes not processed)')
