@@ -1,2 +1,1 @@
 img: Laodong.vn LookupError('unknown encoding: utf-8,gbk')
-img: 베타뉴스 OSError('image file is truncated (2 bytes not processed)')
