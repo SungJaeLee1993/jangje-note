@@ -1,1 +1,0 @@
-img: Laodong.vn LookupError('unknown encoding: utf-8,gbk')
