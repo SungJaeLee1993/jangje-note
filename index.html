@@ -2278,7 +2278,9 @@ const EXTRA_BATCHES=[
   ["ex-d-10","질병","편자 못 손상 (Nail Prick / Bind)","편자 못이 너무 깊거나 잘못된 위치에 박혀 안쪽 민감한 진피층(제벽진피·제저진피)을 직접 다친 상태. 관리: 못 즉시 제거, 소독, 파행 확인. 예방: 못 방향·깊이 주의."],
   ["ex-d-11","질병","발굽암 (Canker)","발굽 밑, 특히 개구부(frog)에 생기는 만성적이고 악취 나는 염증성 병. 관리: 환부 정리·소독, 청결·건조, 수의사 치료.",["img/d_canker1.jpg","img/d_canker2.jpg"]]]],
  ["fn_extra6",[
-  ["ex-e-f4","영어 해부학","말 몸 표면(외부 부위) 명칭 — 영어·한글","poll 항 · forehead 이마 · eye 눈 · muzzle 주둥이 · throat 인후 · crest 목덜미 · withers 기갑 · back 등 · loin 허리 · croup 엉덩이 · point of hip 고관절 돌출부 · tail head 꼬리뿌리 · buttock 둔부 · shoulder 어깨 · point of shoulder 견단 · barrel 늑골부 · girth 흉위 · belly 배 · flank 옆구리 · elbow 팔꿈치 · forearm 전완 · knee 앞무릎 · cannon 관 · fetlock 구절 · hoof 발굽 · stifle 후슬 · gaskin 하퇴 · hock 비절","img/e_surface.svg"]]]
+  ["ex-e-f4","영어 해부학","말 몸 표면(외부 부위) 명칭 — 영어·한글","poll 항 · forehead 이마 · eye 눈 · muzzle 주둥이 · throat 인후 · crest 목덜미 · withers 기갑 · back 등 · loin 허리 · croup 엉덩이 · point of hip 고관절 돌출부 · tail head 꼬리뿌리 · buttock 둔부 · shoulder 어깨 · point of shoulder 견단 · barrel 늑골부 · girth 흉위 · belly 배 · flank 옆구리 · elbow 팔꿈치 · forearm 전완 · knee 앞무릎 · cannon 관 · fetlock 구절 · hoof 발굽 · stifle 후슬 · gaskin 하퇴 · hock 비절","img/e_surface.svg"]]],
+ ["fn_extra7",[
+  ["ex-e-f5","영어 해부학","교재 그림 2.5 말의 부위 명칭 (points of the horse)","ear 귀 · poll 항 · forelock 앞머리털 · temple 관자놀이 · eye 눈 · nose 코 · nostril 콧구멍 · cheek 볼 · upper/lower lip 윗/아랫입술 · chin 턱 · throat 인후 · neck 목 · crest 목덜미 · mane 갈기 · withers 기갑 · back 등 · loins 허리 · croup 엉덩이 · hip 고관절 · thigh 대퇴 · stifle 슬관절 · gaskin 하퇴 · flank 옆구리 · belly 배 · ribs 늑골 · chest 흉부 · brisket 가슴 앞 · shoulder 어깨 · elbow 팔꿈치 · forearm 전완 · knee 앞무릎 · cannon 관 · fetlock 구절 · pastern 계 · coronet 제관 · wall of hoof 제벽 · chestnut 부상 · ergot 구절 뒤 돌기 · buttocks 둔부 · tail 꼬리 · hamstring 대퇴 뒤쪽 근육 · hock 비절 · point of hock 비절 끝 · bulb of heel 제구 · heel 뒤꿈치 · tuber sacrale 천결절 · tuber coxae 고관절결절 · tuber ischii 좌골결절","img/e_points_book.jpg"]]]
 ];
 async function addExtraCards(){   // 직접 추가한 카드 — 묶음마다 한 번만 넣고, 지워도 다시 안 생겨요
   let n=0; const t=ymd(), now=Date.now();
@@ -2565,7 +2567,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.15-1";
+const APP_VERSION="2026.12.15-2";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
