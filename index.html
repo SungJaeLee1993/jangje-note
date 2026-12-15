@@ -2276,7 +2276,9 @@ const EXTRA_BATCHES=[
   ["ex-d-8","질병","제골염 (Pedal Osteitis)","제골(말절골)에 염증이 생겨 뼈 치밀도가 떨어진 것. 제저가 얇은 말이 딱딱한 땅을 밟을 때, 만성 제엽염의 이차 발생, 답창, 제저농양 등과 연관. 관리: 제저 보호(패드·두꺼운 편자), 딱딱한 지면 피하기."],
   ["ex-d-9","질병","계골류 (Sidebone)","제골 양 날개뼈 연골(3지골 외측연골)이 뼈로 변한(골화) 것. 원인: 지세 불량, 장제 잘못, 연골 손상(밧줄 등 외상). 관리: 지세·장제 교정, 외상 예방.","img/d_sidebone.jpg"],
   ["ex-d-10","질병","편자 못 손상 (Nail Prick / Bind)","편자 못이 너무 깊거나 잘못된 위치에 박혀 안쪽 민감한 진피층(제벽진피·제저진피)을 직접 다친 상태. 관리: 못 즉시 제거, 소독, 파행 확인. 예방: 못 방향·깊이 주의."],
-  ["ex-d-11","질병","발굽암 (Canker)","발굽 밑, 특히 개구부(frog)에 생기는 만성적이고 악취 나는 염증성 병. 관리: 환부 정리·소독, 청결·건조, 수의사 치료.",["img/d_canker1.jpg","img/d_canker2.jpg"]]]]
+  ["ex-d-11","질병","발굽암 (Canker)","발굽 밑, 특히 개구부(frog)에 생기는 만성적이고 악취 나는 염증성 병. 관리: 환부 정리·소독, 청결·건조, 수의사 치료.",["img/d_canker1.jpg","img/d_canker2.jpg"]]]],
+ ["fn_extra6",[
+  ["ex-e-f4","영어 해부학","말 몸 표면(외부 부위) 명칭 — 영어·한글","poll 항 · forehead 이마 · eye 눈 · muzzle 주둥이 · throat 인후 · crest 목덜미 · withers 기갑 · back 등 · loin 허리 · croup 엉덩이 · point of hip 고관절 돌출부 · tail head 꼬리뿌리 · buttock 둔부 · shoulder 어깨 · point of shoulder 견단 · barrel 늑골부 · girth 흉위 · belly 배 · flank 옆구리 · elbow 팔꿈치 · forearm 전완 · knee 앞무릎 · cannon 관 · fetlock 구절 · hoof 발굽 · stifle 후슬 · gaskin 하퇴 · hock 비절","img/e_surface.svg"]]]
 ];
 async function addExtraCards(){   // 직접 추가한 카드 — 묶음마다 한 번만 넣고, 지워도 다시 안 생겨요
   let n=0; const t=ymd(), now=Date.now();
@@ -2563,7 +2565,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.08-1";
+const APP_VERSION="2026.12.15-1";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";

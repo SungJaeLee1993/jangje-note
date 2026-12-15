@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="sans-serif"><rect width="900" height="640" fill="#fff"/>
+<path d="M268 92 C305 98 350 128 398 148 C455 162 540 166 610 164 C655 158 698 168 712 205 C722 245 712 300 690 340 L712 392 L700 412 L702 470 L700 505 L706 515 L706 546 L655 546 L660 518 L668 508 L666 432 L660 405 L650 372 L632 335 C590 352 540 354 480 352 C440 350 410 340 386 322 L370 340 L360 392 L356 420 L358 500 L362 512 L362 546 L310 546 L314 518 L324 508 L320 428 L312 408 L306 372 L300 330 L292 285 C282 255 262 232 245 215 C215 240 185 255 150 257 C124 258 114 238 124 214 C150 170 215 118 268 92 Z" fill="#f1e6d6" stroke="#6b5a45" stroke-width="3" stroke-linejoin="round"/>
+<path d="M268 92 C300 92 335 118 372 146" fill="none" stroke="#6b5a45" stroke-width="7" stroke-linecap="round"/>
+<path d="M262 94 L256 66 L276 82 Z" fill="#f1e6d6" stroke="#6b5a45" stroke-width="3" stroke-linejoin="round"/>
+<path d="M706 175 C750 215 755 320 728 395" fill="none" stroke="#6b5a45" stroke-width="9" stroke-linecap="round"/>
+<circle cx="196" cy="170" r="5" fill="#6b5a45"/>
+<line x1="60" y1="546" x2="840" y2="546" stroke="#bbb" stroke-width="2"/>
+<line x1="270" y1="95" x2="250" y2="46" stroke="#b04a2a" stroke-width="1.5"/><circle cx="270" cy="95" r="3.5" fill="#b04a2a"/>
+<line x1="205" y1="128" x2="110" y2="111" stroke="#b04a2a" stroke-width="1.5"/><circle cx="205" cy="128" r="3.5" fill="#b04a2a"/>
+<line x1="196" y1="170" x2="70" y2="166" stroke="#b04a2a" stroke-width="1.5"/><circle cx="196" cy="170" r="3.5" fill="#b04a2a"/>
+<line x1="126" y1="240" x2="60" y2="274" stroke="#b04a2a" stroke-width="1.5"/><circle cx="126" cy="240" r="3.5" fill="#b04a2a"/>
+<line x1="235" y1="215" x2="200" y2="284" stroke="#b04a2a" stroke-width="1.5"/><circle cx="235" cy="215" r="3.5" fill="#b04a2a"/>
+<line x1="296" y1="275" x2="150" y2="329" stroke="#b04a2a" stroke-width="1.5"/><circle cx="296" cy="275" r="3.5" fill="#b04a2a"/>
+<line x1="340" y1="128" x2="330" y2="76" stroke="#b04a2a" stroke-width="1.5"/><circle cx="340" cy="128" r="3.5" fill="#b04a2a"/>
+<line x1="398" y1="148" x2="430" y2="91" stroke="#b04a2a" stroke-width="1.5"/><circle cx="398" cy="148" r="3.5" fill="#b04a2a"/>
+<line x1="480" y1="160" x2="520" y2="91" stroke="#b04a2a" stroke-width="1.5"/><circle cx="480" cy="160" r="3.5" fill="#b04a2a"/>
+<line x1="575" y1="164" x2="610" y2="91" stroke="#b04a2a" stroke-width="1.5"/><circle cx="575" cy="164" r="3.5" fill="#b04a2a"/>
+<line x1="655" y1="160" x2="700" y2="101" stroke="#b04a2a" stroke-width="1.5"/><circle cx="655" cy="160" r="3.5" fill="#b04a2a"/>
+<line x1="612" y1="168" x2="820" y2="46" stroke="#b04a2a" stroke-width="1.5"/><circle cx="612" cy="168" r="3.5" fill="#b04a2a"/>
+<line x1="700" y1="172" x2="805" y2="136" stroke="#b04a2a" stroke-width="1.5"/><circle cx="700" cy="172" r="3.5" fill="#b04a2a"/>
+<line x1="714" y1="250" x2="820" y2="221" stroke="#b04a2a" stroke-width="1.5"/><circle cx="714" cy="250" r="3.5" fill="#b04a2a"/>
+<line x1="640" y1="325" x2="800" y2="281" stroke="#b04a2a" stroke-width="1.5"/><circle cx="640" cy="325" r="3.5" fill="#b04a2a"/>
+<line x1="664" y1="375" x2="810" y2="341" stroke="#b04a2a" stroke-width="1.5"/><circle cx="664" cy="375" r="3.5" fill="#b04a2a"/>
+<line x1="712" y1="398" x2="815" y2="389" stroke="#b04a2a" stroke-width="1.5"/><circle cx="712" cy="398" r="3.5" fill="#b04a2a"/>
+<line x1="688" y1="460" x2="815" y2="444" stroke="#b04a2a" stroke-width="1.5"/><circle cx="688" cy="460" r="3.5" fill="#b04a2a"/>
+<line x1="695" y1="510" x2="815" y2="504" stroke="#b04a2a" stroke-width="1.5"/><circle cx="695" cy="510" r="3.5" fill="#b04a2a"/>
+<line x1="680" y1="545" x2="810" y2="574" stroke="#b04a2a" stroke-width="1.5"/><circle cx="680" cy="545" r="3.5" fill="#b04a2a"/>
+<line x1="345" y1="225" x2="250" y2="211" stroke="#b04a2a" stroke-width="1.5"/><circle cx="345" cy="225" r="3.5" fill="#b04a2a"/>
+<line x1="500" y1="260" x2="500" y2="221" stroke="#b04a2a" stroke-width="1.5"/><circle cx="500" cy="260" r="3.5" fill="#b04a2a"/>
+<line x1="380" y1="330" x2="290" y2="379" stroke="#b04a2a" stroke-width="1.5"/><circle cx="380" cy="330" r="3.5" fill="#b04a2a"/>
+<line x1="350" y1="380" x2="235" y2="414" stroke="#b04a2a" stroke-width="1.5"/><circle cx="350" cy="380" r="3.5" fill="#b04a2a"/>
+<line x1="312" y1="408" x2="215" y2="462" stroke="#b04a2a" stroke-width="1.5"/><circle cx="312" cy="408" r="3.5" fill="#b04a2a"/>
+<line x1="338" y1="465" x2="210" y2="509" stroke="#b04a2a" stroke-width="1.5"/><circle cx="338" cy="465" r="3.5" fill="#b04a2a"/>
+<line x1="322" y1="510" x2="225" y2="556" stroke="#b04a2a" stroke-width="1.5"/><circle cx="322" cy="510" r="3.5" fill="#b04a2a"/>
+<line x1="334" y1="545" x2="310" y2="589" stroke="#b04a2a" stroke-width="1.5"/><circle cx="334" cy="545" r="3.5" fill="#b04a2a"/>
+<line x1="430" y1="335" x2="420" y2="394" stroke="#b04a2a" stroke-width="1.5"/><circle cx="430" cy="335" r="3.5" fill="#b04a2a"/>
+<line x1="500" y1="350" x2="520" y2="429" stroke="#b04a2a" stroke-width="1.5"/><circle cx="500" cy="350" r="3.5" fill="#b04a2a"/>
+<line x1="625" y1="330" x2="600" y2="404" stroke="#b04a2a" stroke-width="1.5"/><circle cx="625" cy="330" r="3.5" fill="#b04a2a"/>
+<text x="250" y="40" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">poll</tspan> 항</text>
+<text x="110" y="105" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">forehead</tspan> 이마</text>
+<text x="70" y="160" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">eye</tspan> 눈</text>
+<text x="60" y="290" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">muzzle</tspan> 주둥이</text>
+<text x="200" y="300" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">throat</tspan> 인후</text>
+<text x="150" y="345" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">point of shoulder</tspan> 견단</text>
+<text x="330" y="70" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">crest</tspan> 목덜미</text>
+<text x="430" y="85" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">withers</tspan> 기갑</text>
+<text x="520" y="85" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">back</tspan> 등</text>
+<text x="610" y="85" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">loin</tspan> 허리</text>
+<text x="700" y="95" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">croup</tspan> 엉덩이</text>
+<text x="820" y="40" text-anchor="end" font-size="14" fill="#222"><tspan font-weight="700">point of hip</tspan> 고관절 돌출부</text>
+<text x="805" y="130" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">tail head</tspan> 꼬리뿌리</text>
+<text x="820" y="215" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">buttock</tspan> 둔부</text>
+<text x="800" y="275" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">stifle</tspan> 후슬(뒷무릎)</text>
+<text x="810" y="335" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">gaskin</tspan> 하퇴</text>
+<text x="815" y="405" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">hock</tspan> 비절</text>
+<text x="815" y="460" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">cannon</tspan> 관(뒤)</text>
+<text x="815" y="520" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">fetlock</tspan> 구절(뒤)</text>
+<text x="810" y="590" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">hoof</tspan> 발굽(뒤)</text>
+<text x="250" y="205" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">shoulder</tspan> 어깨</text>
+<text x="500" y="215" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">barrel</tspan> 늑골부</text>
+<text x="290" y="395" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">elbow</tspan> 팔꿈치</text>
+<text x="235" y="430" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">forearm</tspan> 전완</text>
+<text x="215" y="478" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">knee</tspan> 앞무릎</text>
+<text x="210" y="525" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">cannon</tspan> 관(앞)</text>
+<text x="225" y="572" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">fetlock</tspan> 구절(앞)</text>
+<text x="310" y="605" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">hoof</tspan> 발굽(앞)</text>
+<text x="420" y="410" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">girth</tspan> 흉위(복대)</text>
+<text x="520" y="445" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">belly</tspan> 배</text>
+<text x="600" y="420" text-anchor="middle" font-size="14" fill="#222"><tspan font-weight="700">flank</tspan> 옆구리</text>
+</svg>
