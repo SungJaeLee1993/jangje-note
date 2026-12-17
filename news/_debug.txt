@@ -1,2 +1,1 @@
-rss fail 장제사 <HTTPError 429: 'Too Many Requests'>
 img: 사이버오로 <HTTPError 403: 'Forbidden'>
