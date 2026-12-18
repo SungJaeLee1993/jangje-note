@@ -1,1 +1,1 @@
-img: 사이버오로 <HTTPError 403: 'Forbidden'>
+img: 제주팟닷컴 UnicodeEncodeError('ascii', 'GET /wp-content/uploads/2026/12/한국마사회-방문.jpg?v=1797476627 HTTP/1.1', 32, 37, 'ordinal not in range(128)')
