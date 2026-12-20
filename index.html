@@ -1961,7 +1961,7 @@ function addHorseFromInput(){
 document.addEventListener("keydown",e=>{ if(e.key==="Enter" && e.target?.id==="vNew"){ e.preventDefault(); document.querySelector('[data-act="vwAddNew"]')?.click(); return; } if(e.key==="Enter" && ["vHorse","vCond","vTx"].includes(e.target?.id)){ e.preventDefault(); addHorseFromInput(); } });
 
 /* ---------- 재고 ---------- */
-const SZ=[1,2,3,4,5,6,7], KINDS=["프론트","사이드","하인드"], NAILS=["E2","E3","E4","E5","E6","E7","E8"];
+const SZ=[1,2,3,4,5,6,7], KINDS=["프론트","사이드","하인드"], kindsOf=b=>b==="경주마"?["프론트","하인드"]:KINDS, NAILS=["E2","E3","E4","E5","E6","E7","E8"];
 const stkMin=()=>+ls.get("fn_stkMin",2), nailMin=()=>+ls.get("fn_nailMin",20);
 const boxSz=b=>+ls.get("fn_box_"+b,10), tot=x=>(x.qty||0)+(x.box||0)*boxSz(x.brand);
 const stkLow=x=>x.kind?(x.checked||x.qty||x.box)&&tot(x)<=(x.kind==="못"?nailMin():stkMin()):((x.min||0)>0&&(x.qty||0)<=x.min);
@@ -1993,8 +1993,8 @@ function renderStock(){
     return loc==="창고" ? `<div class="c wh ${cl}"><div class="ln">${bt("box",-1,"−")}<b>${bx}<em>박스</em></b>${bt("box",1,"＋")}</div><div class="ln">${bt("qty",-1,"−")}<b>${q}<em>켤레</em></b>${bt("qty",1,"＋")}</div></div>` : `<div class="c ${cl}">${bt("qty",-1,"−")}<b>${q}</b>${bt("qty",1,"＋")}</div>`; };
   const legacy=S.stock.filter(x=>!x.kind); let last=null;
   const body = tab==="편자" ? `<div class="card"><div class="t">${esc(br)} · ${loc} <small data-act="setMin">${stkMin()}켤레 이하면 빨강 ✎</small></div>${loc==="창고"?`<div class="note" style="margin:-4px 4px 8px"><span data-act="setBox" data-b="${esc(br)}">1박스 = ${boxSz(br)}켤레 ✎</span> · 박스 + 낱켤레</div>`:""}
-      <div class="hd"><span></span>${KINDS.map(k=>`<span>${k}</span>`).join("")}</div>
-      ${SZ.map(n=>`<div class="r"><div class="n">${n}호</div>${KINDS.map(k=>cell(k,n)).join("")}</div>`).join("")}</div>`
+      <div class="hd" style="grid-template-columns:38px repeat(${kindsOf(br).length},1fr)"><span></span>${kindsOf(br).map(k=>`<span>${k}</span>`).join("")}</div>
+      ${SZ.map(n=>`<div class="r" style="grid-template-columns:38px repeat(${kindsOf(br).length},1fr)"><div class="n">${n}호</div>${kindsOf(br).map(k=>cell(k,n)).join("")}</div>`).join("")}</div>`
     : tab==="못" ? `<div class="card"><div class="t">${esc(br)} 못 · ${loc} <small data-act="setNailMin">${nailMin()}개 이하면 빨강 ✎</small></div>
       <div class="nails">${NAILS.map(n=>{ const x=stkFind(br,"못",n), q=x?x.qty||0:0; return `<div class="nl ${x&&stkLow(x)?"low":(q?"":"zero")}"><span>${n}</span><b>${q}</b><div class="nb"><button data-act="mx" data-b="${esc(br)}" data-l="${loc}" data-k="못" data-s="${n}" data-delta="-10">−</button><button data-act="mx" data-b="${esc(br)}" data-l="${loc}" data-k="못" data-s="${n}" data-delta="10">＋</button></div></div>`; }).join("")}</div><div class="note">탭하면 ±10개</div></div>`
     : `<button class="btn block" data-act="newStock" style="margin-bottom:10px">＋ 기타 품목 추가</button>${legacy.length?legacy.map(x=>{
@@ -2035,7 +2035,7 @@ function swRender(){
     const bs=stockBrands(); if(!bs.includes(SW.brand)) bs.push(SW.brand);
     body=`<h2 class="vh2">${SW.act==="count"?"무엇을 셀까요?":"어떤 것이에요?"}</h2><div class="vsub">마지막에 쓴 브랜드가 미리 선택돼 있어요</div>
       <div class="vsec">브랜드</div><div class="vch">${bs.map(b=>`<button class="${b===SW.brand?"on":""}" data-act="swBrand" data-id="${esc(b)}">${esc(b)}</button>`).join("")}<button data-act="swNewBrand">＋ 브랜드</button></div>
-      <div class="vsec">종류</div><div class="vch">${["프론트","사이드","하인드","못"].map(k=>`<button class="${k===SW.kind?"on":""}" data-act="swKind" data-id="${k}">${k}</button>`).join("")}</div>
+      <div class="vsec">종류</div><div class="vch">${[...kindsOf(SW.brand),"못"].map(k=>`<button class="${k===SW.kind?"on":""}" data-act="swKind" data-id="${k}">${k}</button>`).join("")}</div>
       ${SW.act==="count"?`<div class="vsec">어디 재고예요?</div><div class="vch">${LOCS.map(l=>`<button class="${l===SW.loc?"on":""}" data-act="swLoc" data-id="${l}">${l==="창고"?"🏠 창고":"🚗 차량"}</button>`).join("")}</div>`:""}`;
     foot=`<button class="btn block big" data-act="swNext">다음</button>`;
   } else if(st===3){
@@ -2465,7 +2465,7 @@ document.addEventListener("click", async e=>{
     }
     case "setBox": { const v=parseInt(prompt("한 박스에 몇 켤레예요?",boxSz(d.b))); if(!(v>0)) return; ls.set("fn_box_"+d.b,v); return renderStock(); }
     case "swAct": SW.act=d.id; swInit(); SW.step=2; return swRender();
-    case "swBrand": SW.brand=d.id; return swRender();
+    case "swBrand": SW.brand=d.id; if(SW.kind==="사이드"&&!kindsOf(SW.brand).includes("사이드")) SW.kind="프론트"; return swRender();
     case "swNewBrand": { const n=(prompt("브랜드 이름 (예: MUSTAD)")||"").trim(); if(n){ SW.brand=n; } return swRender(); }
     case "swKind": SW.kind=d.id; return swRender();
     case "swLoc": SW.loc=d.id; return swRender();
@@ -2586,7 +2586,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.20-1";
+const APP_VERSION="2026.12.20-2";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
