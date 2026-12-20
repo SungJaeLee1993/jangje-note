@@ -1985,12 +1985,13 @@ async function importCarStock(){
 }
 /* 창고 재고 0으로 한 번만 맞춤 (2026-12-20) */
 async function zeroWarehouse(){
-  if(ls.get("fn_whzero1",false)) return;
+  if(ls.get("fn_whzero2",false)) return;
+  for(const x of S.stock.filter(y=>y.kind&&y.kind!=="못"&&(y.loc||"창고")==="창고")) await put("stock",{...x,qty:0,box:0,checked:ymd()});
   const main=ls.get("fn_mainbrand","기본");
   for(const b of new Set([main,"경주마"])) for(const kind of kindsOf(b)) for(let sz=1;sz<=7;sz++){
     let x=stkFind(b,kind,sz,"창고"); if(!x) x={id:uid(),cat:"편자",brand:b,loc:"창고",kind,size:sz,name:`${b} ${kind} ${sz}호`,qty:0,min:0,createdAt:Date.now()};
     await put("stock",{...x,qty:0,box:0,checked:ymd()}); }
-  ls.set("fn_box_"+main,10); ls.set("fn_box_경주마",10); ls.set("fn_whzero1",true);
+  ls.set("fn_box_"+main,10); ls.set("fn_box_경주마",10); ls.set("fn_whzero2",true);
 }
 const stkUnit=x=>x.kind==="못"?"개":x.kind?"켤레":"개";
 function renderStock(){
@@ -2595,7 +2596,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.20-3";
+const APP_VERSION="2026.12.20-4";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
