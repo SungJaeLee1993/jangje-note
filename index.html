@@ -603,7 +603,7 @@ async function init(){
     let persisted=false;
     try{ persisted = await navigator.storage?.persisted?.() || await navigator.storage?.persist?.() || false; }catch(e){}
     storageOK = true; setMode(persisted); updateBadge();
-    loadBank(); importLogs(); importCarStock(); dedupeCards().then(()=>addExtraCards()).then(()=>render()); if(S.cards.some(c=>String(c.id).startsWith("pc-")&&(c.pv||0)<PC_VER)) addPhotoCards(true).then(render);
+    loadBank(); importLogs(); importCarStock().then(zeroWarehouse); dedupeCards().then(()=>addExtraCards()).then(()=>render()); if(S.cards.some(c=>String(c.id).startsWith("pc-")&&(c.pv||0)<PC_VER)) addPhotoCards(true).then(render);
   }catch(e){
     console.error(e); modeInfo={text:"⚠︎ 저장 불가",warn:true};
     toast("이 브라우저에서는 저장할 수 없어요");
@@ -1971,7 +1971,7 @@ const stkFind=(b,k,s,l=curLoc())=>S.stock.find(x=>x.brand===b&&x.kind===k&&Strin
 async function importCarStock(){
   if(ls.get("fn_carstock1",false)) return;
   const bs=stockBrands(), main=bs.includes(ls.get("fn_stkBrand","")) ? ls.get("fn_stkBrand") : bs[0];
-  const K={"토":"프론트","사":"사이드","하":"하인드"};
+  ls.set("fn_mainbrand",main);
   const A={ [main]:[["프론트",[1,4,2,4,2,1,0]],["사이드",[5,3,0,4,5,3,0]],["하인드",[3,3,4,4,0,6,3]]],
     "경주마":[["프론트",[0,5,5,0,7,17,0]],["하인드",[0,4,11,4,0,0,0]]] };
   const R={"경주마":{프론트:{2:5,3:5,4:0,5:7,6:17},하인드:{2:4,3:11,4:4,5:0,6:0}}};
@@ -1982,6 +1982,15 @@ async function importCarStock(){
       let x=stkFind(b,kind,sz,"차량"); if(!x) x={id:uid(),cat:"편자",brand:b,loc:"차량",kind,size:sz,name:`${b} ${kind} ${sz}호`,qty:0,min:0,createdAt:Date.now()};
       await put("stock",{...x,qty:q,checked:ymd()}); } }
   ls.set("fn_carstock1",true);
+}
+/* 창고 재고 0으로 한 번만 맞춤 (2026-12-20) */
+async function zeroWarehouse(){
+  if(ls.get("fn_whzero1",false)) return;
+  const main=ls.get("fn_mainbrand","기본");
+  for(const b of new Set([main,"경주마"])) for(const kind of kindsOf(b)) for(let sz=1;sz<=7;sz++){
+    let x=stkFind(b,kind,sz,"창고"); if(!x) x={id:uid(),cat:"편자",brand:b,loc:"창고",kind,size:sz,name:`${b} ${kind} ${sz}호`,qty:0,min:0,createdAt:Date.now()};
+    await put("stock",{...x,qty:0,box:0,checked:ymd()}); }
+  ls.set("fn_box_"+main,10); ls.set("fn_box_경주마",10); ls.set("fn_whzero1",true);
 }
 const stkUnit=x=>x.kind==="못"?"개":x.kind?"켤레":"개";
 function renderStock(){
@@ -2586,7 +2595,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.20-2";
+const APP_VERSION="2026.12.20-3";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
