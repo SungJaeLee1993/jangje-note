@@ -603,7 +603,7 @@ async function init(){
     let persisted=false;
     try{ persisted = await navigator.storage?.persisted?.() || await navigator.storage?.persist?.() || false; }catch(e){}
     storageOK = true; setMode(persisted); updateBadge();
-    loadBank(); importLogs(); importCarStock().then(zeroWarehouse); dedupeCards().then(()=>addExtraCards()).then(()=>render()); if(S.cards.some(c=>String(c.id).startsWith("pc-")&&(c.pv||0)<PC_VER)) addPhotoCards(true).then(render);
+    loadBank(); importLogs(); importCarStock(); dedupeCards().then(()=>addExtraCards()).then(()=>render()); if(S.cards.some(c=>String(c.id).startsWith("pc-")&&(c.pv||0)<PC_VER)) addPhotoCards(true).then(render);
   }catch(e){
     console.error(e); modeInfo={text:"⚠︎ 저장 불가",warn:true};
     toast("이 브라우저에서는 저장할 수 없어요");
@@ -1985,6 +1985,7 @@ async function importCarStock(){
 }
 /* 창고 재고 0으로 한 번만 맞춤 (2026-12-20) */
 async function zeroWarehouse(){
+  return; /* 사용자가 창고 수량을 직접 입력함 — 더 이상 0으로 덮지 않음 */
   if(ls.get("fn_whzero2",false)) return;
   for(const x of S.stock.filter(y=>y.kind&&y.kind!=="못"&&(y.loc||"창고")==="창고")) await put("stock",{...x,qty:0,box:0,checked:ymd()});
   const main=ls.get("fn_mainbrand","기본");
@@ -2596,7 +2597,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.20-4";
+const APP_VERSION="2026.12.20-5";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
