@@ -1968,15 +1968,16 @@ const stkLow=x=>x.kind?(x.checked||x.qty||x.box)&&tot(x)<=(x.kind==="못"?nailMi
 const LOCS=["창고","차량"], curLoc=()=>ls.get("fn_stkLoc","창고");
 const stkFind=(b,k,s,l=curLoc())=>S.stock.find(x=>x.brand===b&&x.kind===k&&String(x.size)===String(s)&&(x.loc||"창고")===l);
 /* 차량 재고 한 번만 반영 (2026-12-20 세어 준 수량으로 맞춤) */
-/* one-time: 12/18 방문기록에 말 2마리 추가 (스티븐 승마장 · 이름만) */
+/* one-time: 12/18 스티븐 방문기록에 말 2마리 (이름만) — 없으면 새 방문기록 생성 */
 async function patchVisit1218(){
-  if(ls.get("fn_patch1218",false)) return;
-  const day=S.visits.filter(v=>v.date==="2026-12-18");
-  let v=day.find(x=>String(x.place||"").includes("스티븐")); if(!v && day.length===1) v=day[0];
-  if(!v){ if(S.visits.length) toast("12/18 방문기록을 못 찾았어요"); return; }
-  const have=(v.horses||[]).map(h=>hObj(h).n), add=["나마스카르","매그너스"].filter(n=>!have.includes(n));
-  if(add.length) await put("visits",{...v,horses:[...(v.horses||[]),...add.map(n=>hObj(n))]});
-  ls.set("fn_patch1218",true); if(add.length) toast("12/18 방문기록에 말 "+add.length+"마리 추가했어요");
+  if(ls.get("fn_patch1218b",false)) return;
+  const names=["나마스카르","매그너스"], day=S.visits.filter(v=>v.date==="2026-12-18");
+  for(const v of day){ if(String(v.place||"").includes("스티븐")) continue;   // 이전 패치가 잘못 넣은 경우 되돌림
+    const hs=(v.horses||[]).filter(h=>!names.includes(hObj(h).n)); if(hs.length!==(v.horses||[]).length) await put("visits",{...v,horses:hs}); }
+  let v=day.find(x=>String(x.place||"").includes("스티븐"));
+  if(v){ const have=(v.horses||[]).map(h=>hObj(h).n), add=names.filter(n=>!have.includes(n)); if(add.length) await put("visits",{...v,horses:[...(v.horses||[]),...add.map(n=>hObj(n))]}); }
+  else await put("visits",{id:uid(),date:"2026-12-18",place:"스티븐",horses:names.map(n=>hObj(n)),note:"",brand:useBrand(),use:{},createdAt:Date.now()});
+  ls.set("fn_patch1218b",true); toast("12/18 스티븐 방문기록에 추가했어요");
 }
 async function importCarStock(){
   if(ls.get("fn_carstock1",false)) return;
@@ -2607,7 +2608,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.22-1";
+const APP_VERSION="2026.12.22-2";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
