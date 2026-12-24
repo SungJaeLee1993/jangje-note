@@ -1,0 +1,3 @@
+rss fail 말 발굽 <HTTPError 429: 'Too Many Requests'>
+rss fail 경마 <HTTPError 429: 'Too Many Requests'>
+decode: {'success': False, 'message': 'Failed to fetch data attributes from Google News.'}
