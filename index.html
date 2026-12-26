@@ -603,7 +603,7 @@ async function init(){
     let persisted=false;
     try{ persisted = await navigator.storage?.persisted?.() || await navigator.storage?.persist?.() || false; }catch(e){}
     storageOK = true; setMode(persisted); updateBadge();
-    loadBank(); importLogs(); importCarStock(); patchVisit1218().then(()=>sortAll()).then(()=>render()); dedupeCards().then(()=>addExtraCards()).then(()=>render()); if(S.cards.some(c=>String(c.id).startsWith("pc-")&&(c.pv||0)<PC_VER)) addPhotoCards(true).then(render);
+    loadBank(); importLogs(); importCarStock(); patchVisit1218().then(()=>patchVisit1225()).then(()=>sortAll()).then(()=>render()); dedupeCards().then(()=>addExtraCards()).then(()=>render()); if(S.cards.some(c=>String(c.id).startsWith("pc-")&&(c.pv||0)<PC_VER)) addPhotoCards(true).then(render);
   }catch(e){
     console.error(e); modeInfo={text:"⚠︎ 저장 불가",warn:true};
     toast("이 브라우저에서는 저장할 수 없어요");
@@ -1979,6 +1979,14 @@ async function patchVisit1218(){
   else await put("visits",{id:uid(),date:"2026-12-18",place:"스티븐",horses:names.map(n=>hObj(n)),note:"",brand:useBrand(),use:{},createdAt:Date.now()});
   ls.set("fn_patch1218b",true); toast("12/18 스티븐 방문기록에 추가했어요");
 }
+/* one-time: 12/25 하노버 방문기록에 말 3마리 (이름 미상 → 1,2,3) */
+async function patchVisit1225(){
+  if(ls.get("fn_patch1225",false)) return;
+  const names=["1","2","3"], v=S.visits.find(x=>x.date==="2026-12-25" && String(x.place||"").includes("하노버"));
+  if(v){ const have=(v.horses||[]).map(h=>hObj(h).n), add=names.filter(n=>!have.includes(n)); if(add.length) await put("visits",{...v,horses:[...(v.horses||[]),...add.map(n=>hObj(n))]}); }
+  else await put("visits",{id:uid(),date:"2026-12-25",place:"하노버",horses:names.map(n=>hObj(n)),note:"",brand:useBrand(),use:{},createdAt:Date.now()});
+  ls.set("fn_patch1225",true); toast("12/25 하노버 방문기록에 추가했어요");
+}
 async function importCarStock(){
   if(ls.get("fn_carstock1",false)) return;
   const bs=stockBrands(), main=bs.includes(ls.get("fn_stkBrand","")) ? ls.get("fn_stkBrand") : bs[0];
@@ -2608,7 +2616,7 @@ document.addEventListener("click", async e=>{
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && !sheetOpen) render(); });
 
 $("#restoreIn").onchange = e => { const f=e.target.files[0]; e.target.value=""; if(f) importBackup(f); };
-const APP_VERSION="2026.12.22-2";
+const APP_VERSION="2026.12.26-1";
 /* ---------- 업데이트 미니게임 ---------- */
 const HSPR={run:[[0,0,229,150],[229,0,229,150],[458,0,229,150],[687,0,229,150],[916,0,229,150],[1145,0,229,150],[1374,0,229,150],[1603,0,229,150]],jump:[[1832,0,229,137],[2061,0,215,185],[2290,0,177,200],[2519,0,183,218]]};
 const horseImg=new Image(); horseImg.src="horse.png";
